@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b35">
+  <title>BolCivic — Speak. Report. Track.</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="BolCivic home"><span class="brand-mark">ब</span><span>BolCivic</span></a>
+    <div class="top-actions">
+      <span class="offline-label"><i></i> Demo mode</span>
+      <select id="languageSelect" aria-label="Choose language">
+        <option value="hi-IN">हिन्दी</option>
+        <option value="en-IN">English</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <div class="eyebrow">YOUR VOICE. YOUR NEIGHBOURHOOD.</div>
+      <h1 id="headline">Your city issue.<br><em>Your voice.</em></h1>
+      <p id="subhead">Report a civic problem in the language you speak. No forms, no fuss.</p>
+      <div class="trust-line"><span>●</span> Takes about a minute <span>·</span> No account needed</div>
+    </section>
+
+    <section class="workspace">
+      <div class="step-row">
+        <span class="step-number">01</span>
+        <div><strong id="stepTitle">Tell us what happened</strong><small id="stepHint">Tap the microphone and speak naturally</small></div>
+        <span class="step-tag">VOICE FIRST</span>
+      </div>
+
+      <div class="voice-card">
+        <div class="mic-halo"><button id="micButton" class="mic-button" aria-label="Start speaking"><span id="micIcon">🎙</span></button></div>
+        <p id="micStatus" class="mic-status">Tap to speak</p>
+        <p id="micHelp" class="mic-help">For example: “There is a big pothole near the bus stop.”</p>
+        <div class="wave" id="wave" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+      </div>
+
+      <div class="transcript-area">
+        <label for="transcript" id="transcriptLabel">WHAT WE HEARD</label>
+        <textarea id="transcript" rows="3" placeholder="Your words will appear here. You can also type..."></textarea>
+        <div class="transcript-actions">
+          <button class="text-button" id="clearButton">Clear</button>
+          <button class="text-button" id="speakBackButton">🔊 Hear it back</button>
+        </div>
+      </div>
+
+      <div class="details-grid">
+        <div class="field">
+          <label for="issueType" id="issueLabel">ISSUE TYPE</label>
+          <select id="issueType">
+            <option value="Pothole / सड़क का गड्ढा">Pothole / सड़क का गड्ढा</option>
+            <option value="Garbage / कचरा">Garbage / कचरा</option>
+            <option value="Streetlight / स्ट्रीट लाइट">Streetlight / स्ट्रीट लाइट</option>
+            <option value="Water leakage / पानी का रिसाव">Water leakage / पानी का रिसाव</option>
+            <option value="Other / अन्य">Other / अन्य</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="locationInput" id="locationLabel">LOCATION OR LANDMARK</label>
+          <input id="locationInput" placeholder="e.g. Near City Hospital, Ward 4">
+        </div>
+      </div>
+
+      <div class="location-row">
+        <button id="locateButton" class="location-button">◎ Use my location</button>
+        <span id="locationStatus">Or enter a nearby landmark</span>
+      </div>
+
+      <button id="submitButton" class="primary-button">Confirm and create complaint <span>→</span></button>
+      <p class="privacy-note">Your demo complaint stays in this browser. This prototype does not send data to a municipality.</p>
+    </section>
+
+    <section class="result-card hidden" id="resultCard" aria-live="polite">
+      <div class="success-icon">✓</div>
+      <div class="eyebrow">COMPLAINT CREATED</div>
+      <h2 id="successTitle">Your voice has been recorded.</h2>
+      <p class="result-copy">Here is your demo tracking number. Keep it safe to check the status later.</p>
+      <div class="ticket"><small>YOUR REFERENCE ID</small><strong id="ticketId">BC-000000</strong><button id="copyButton" aria-label="Copy reference ID">Copy</button></div>
+      <div class="result-summary" id="resultSummary"></div>
+      <button class="primary-button" id="newButton">Report another issue <span>↗</span></button>
+    </section>
+
+    <section class="track-card">
+      <div class="track-copy"><span class="step-number">02</span><div><strong id="trackTitle">Already reported something?</strong><small id="trackHint">Ask for an update using your reference ID.</small></div></div>
+      <div class="track-input"><input id="trackingInput" placeholder="e.g. BC-482913" aria-label="Complaint reference ID"><button id="trackButton">Check status</button></div>
+      <div id="trackingResult" class="tracking-result hidden" aria-live="polite"></div>
+      <button class="text-button track-speak" id="trackSpeakButton">🎙 Speak your reference ID</button>
+    </section>
+
+    <footer><span>BolCivic</span> is a prototype concept for accessible civic participation in India.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

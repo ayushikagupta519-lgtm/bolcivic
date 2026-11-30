@@ -1,0 +1,7 @@
+{
+  "name": "bolcivic",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Voice-first civic complaint prototype for India",
+  "scripts": { "start": "node server.js" }
+}
